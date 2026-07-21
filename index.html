@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maria Lateef — Computer Engineer</title>
+  <meta name="description" content="Portfolio of Maria Lateef — Computer Engineer working in machine learning, embedded systems, and IoT." />
+
+  <!-- Fonts (loaded from Google's CDN, so they work fine on a static host) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper:   #FCFBF7;
+      --ink:     #191A17;
+      --muted:   #6B6B62;
+      --line:    #E4E1D7;
+      --pine:    #2D5A4B;
+      --pine-soft: #EAF0EC;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 780px; margin: 0 auto; padding: 0 28px; }
+
+    /* ---- deploy status bar (the signature: this page IS the project) ---- */
+    .status {
+      border-bottom: 1px solid var(--line);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .status .wrap {
+      display: flex; align-items: center; gap: 10px;
+      padding-top: 14px; padding-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--pine);
+      box-shadow: 0 0 0 0 rgba(45,90,75,0.5);
+      animation: pulse 2.4s infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(45,90,75,0.45); }
+      70%  { box-shadow: 0 0 0 7px rgba(45,90,75,0); }
+      100% { box-shadow: 0 0 0 0 rgba(45,90,75,0); }
+    }
+    .status .sep { color: var(--line); }
+
+    /* ---- hero ---- */
+    .hero { padding: 84px 0 56px; }
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--pine); margin-bottom: 22px;
+    }
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2.6rem, 7vw, 4.1rem);
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+      margin-bottom: 20px;
+    }
+    .lede {
+      font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+      color: var(--muted);
+      max-width: 54ch;
+    }
+    .lede strong { color: var(--ink); font-weight: 600; }
+
+    /* ---- section scaffolding ---- */
+    section { padding: 40px 0; border-top: 1px solid var(--line); }
+    .label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 22px;
+    }
+    h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600; font-size: 1.75rem; letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    p + p { margin-top: 14px; }
+    a { color: var(--pine); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .15s; }
+    a:hover { border-color: var(--pine); }
+    a:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; border-radius: 2px; }
+
+    /* ---- skills ---- */
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+    .chip {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      padding: 6px 13px;
+      background: var(--pine-soft);
+      color: var(--pine);
+      border-radius: 100px;
+    }
+
+    /* ---- projects ---- */
+    .project {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .project:last-child { border-bottom: none; }
+    .project h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600; font-size: 1.2rem; margin-bottom: 6px;
+      display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    }
+    .project .stack {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px; color: var(--muted); font-weight: 400;
+    }
+    .project .award {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px; color: var(--pine);
+      background: var(--pine-soft);
+      padding: 2px 9px; border-radius: 100px;
+      margin-bottom: 8px;
+    }
+    .project p { color: var(--muted); font-size: 0.97rem; }
+
+    /* ---- contact ---- */
+    .contact-list { list-style: none; display: grid; gap: 10px; }
+    .contact-list span { color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 12px; display: inline-block; width: 78px; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 0 60px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px; color: var(--muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dot { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- This bar is true once the page is deployed to S3 -->
+  <div class="status">
+    <div class="wrap">
+      <span class="dot" aria-hidden="true"></span>
+      <span>deployed</span>
+      <span class="sep">/</span>
+      <span>aws s3 &middot; static hosting</span>
+      <span class="sep">/</span>
+      <span>global edge</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Portfolio</p>
+      <h1>Maria Lateef</h1>
+      <p class="lede">
+        <strong>Computer Engineer building intelligent systems &mdash; from deep learning models to the hardware that runs them.</strong>
+        I take projects the whole distance: training and validating ML models, then deploying them on embedded systems and machines I design and build myself.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="wrap">
+        <p class="label">01 / About</p>
+        <p>
+          I'm a Computer Engineering graduate from COMSATS University Islamabad
+          (CGPA 3.37), with real, hands-on experience carrying systems from a
+          blank page all the way to working hardware &mdash; model training and
+          validation through to deployed, physical results.
+        </p>
+        <p>
+          I work mainly in Python, PyTorch, SQL, and IoT development, and I'm
+          drawn to the hard parts: diagnosing tricky defects, benchmarking model
+          performance, and getting a real system across the line in a fast-moving,
+          team-based environment.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <p class="label">02 / Skills</p>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">PyTorch</span>
+          <span class="chip">C / C++</span>
+          <span class="chip">SQL &amp; MySQL</span>
+          <span class="chip">Machine Learning</span>
+          <span class="chip">Deep Learning (LSTM-MDN)</span>
+          <span class="chip">Computer Vision (OpenCV)</span>
+          <span class="chip">OCR (Tesseract, TrOCR)</span>
+          <span class="chip">Arduino &amp; ESP32</span>
+          <span class="chip">IoT (MQTT, Blynk)</span>
+          <span class="chip">Embedded &amp; Robotics</span>
+          <span class="chip">Git</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <p class="label">03 / Projects</p>
+
+        <div class="project">
+          <h3>Handwriting Emulator System <span class="stack">PyTorch · LSTM-MDN · Arduino · GRBL</span></h3>
+          <span class="award">★ 3rd Place — COMSATS Career Expo</span>
+          <p>
+            An end-to-end system that converts typed or spoken text into lifelike
+            human handwriting, physically drawn on paper by a robotic pen plotter
+            I designed and assembled. Trained a 1.89M-parameter deep learning model
+            and diagnosed and resolved an attention-collapse defect across four
+            iterations to reach stable convergence. Integrated a dual OCR pipeline
+            and voice input, so it accepts typed, image, and spoken text &mdash;
+            fully offline, with six selectable handwriting styles.
+          </p>
+        </div>
+
+        <div class="project">
+          <h3>Attack Detection &amp; Classification on IoT Nodes <span class="stack">Python · Scikit-learn</span></h3>
+          <span class="award">Co-authored research paper</span>
+          <p>
+            A machine learning system that detects and classifies cyberattacks on
+            IoT devices such as surveillance cameras and sensor nodes. Trained and
+            benchmarked Random Forest, SVM, and Decision Tree classifiers across
+            multiple attack categories, and co-authored a research paper on the findings.
+          </p>
+        </div>
+
+        <div class="project">
+          <h3>IoT Water Level Monitoring System <span class="stack">ESP32 · MQTT · Blynk</span></h3>
+          <p>
+            A real-time water-tank monitoring system with remote alerts and control
+            from anywhere over the cloud, preventing both overflow and dry-run
+            conditions. Built on an ESP32 with ultrasonic sensing, an OLED display,
+            and a scalable MQTT topic architecture.
+          </p>
+        </div>
+
+        <div class="project">
+          <h3>Social Media Database System <span class="stack">MySQL · ER Modeling</span></h3>
+          <p>
+            Designed a normalized relational schema of 10+ tables spanning users,
+            posts, likes, comments, and notifications &mdash; optimized complex SQL
+            queries and enforced data integrity with referential-integrity constraints.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <p class="label">04 / Contact</p>
+        <ul class="contact-list">
+          <li><span>email</span><a href="mailto:marialateef656@gmail.com">marialateef656@gmail.com</a></li>
+          <li><span>linkedin</span><a href="https://linkedin.com/in/marialateef">linkedin.com/in/marialateef</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © <span id="year"></span> Maria Lateef · Computer Engineer
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
